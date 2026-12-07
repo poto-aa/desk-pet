@@ -21,7 +21,7 @@ rodio = { version = "0.21.1", default-features = false, features = ["playback", 
 block2 = "0.6"
 objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["block2", "NSEvent", "NSWindow", "NSWorkspace", "objc2-core-foundation"] }
-objc2-foundation = { version = "0.3", default-features = false, features = ["NSProcessInfo", "NSString", "NSURL"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSNotification", "NSOperation", "NSProcessInfo", "NSString", "NSURL", "block2"] }
 tauri = { version = "2", features = ["macos-private-api", "tray-icon"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
