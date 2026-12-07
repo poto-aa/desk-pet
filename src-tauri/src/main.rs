@@ -19,6 +19,8 @@ mod interaction_log;
 mod keyboard_sound;
 #[cfg(target_os = "macos")]
 mod macos_cursor;
+#[cfg(target_os = "macos")]
+mod macos_quit;
 mod pointer_passthrough;
 mod settings;
 #[cfg(any(target_os = "macos", target_os = "windows"))]
@@ -320,6 +322,21 @@ fn main() {
             #[cfg(any(target_os = "macos", target_os = "windows"))]
             wheel::setup(app.handle(), wheel_input);
             desktop_menu::setup(app.handle());
+
+            // Dock 图标的「退出」只隐藏 Dock 图标，真正的退出留在菜单栏。
+            #[cfg(target_os = "macos")]
+            {
+                let gate = macos_quit::install(app.handle());
+                interaction_log::log(
+                    app.handle(),
+                    "quit-gate-setup",
+                    json!({
+                        "source": "dock",
+                        "result": if gate.is_ok() { "armed" } else { "unavailable" },
+                        "error": gate.as_ref().err(),
+                    }),
+                );
+            }
 
             #[cfg(any(target_os = "macos", target_os = "windows"))]
             if desktop_menu::set_status_icon(app.handle(), loaded.show_menu_bar_icon, "startup")
